@@ -34,20 +34,20 @@ const Cursor = () => {
   return (
     <>
       <motion.div
-        className="fixed top-0 left-0 w-4 h-4 rounded-full bg-primary mix-blend-difference pointer-events-none z-[100] transform -translate-x-1/2 -translate-y-1/2"
+        className="fixed top-0 left-0 w-3 h-3 rounded-full bg-[#2DD881]/80 pointer-events-none z-[100] mix-blend-screen"
         animate={{
-          x: mousePosition.x - 8,
-          y: mousePosition.y - 8,
-          scale: isHovering ? 2 : 1,
+          x: mousePosition.x - 6,
+          y: mousePosition.y - 6,
+          scale: isHovering ? 1.8 : 1,
         }}
         transition={{ type: 'tween', ease: 'backOut', duration: 0.15 }}
       />
       <motion.div
-        className="fixed top-0 left-0 w-8 h-8 rounded-full border border-primary pointer-events-none z-[100] transform -translate-x-1/2 -translate-y-1/2"
+        className="fixed top-0 left-0 w-7 h-7 rounded-full border border-[#2DD881]/45 pointer-events-none z-[100]"
         animate={{
-          x: mousePosition.x - 16,
-          y: mousePosition.y - 16,
-          scale: isHovering ? 1.5 : 1,
+          x: mousePosition.x - 14,
+          y: mousePosition.y - 14,
+          scale: isHovering ? 1.45 : 1,
         }}
         transition={{ type: 'tween', ease: 'easeOut', duration: 0.2 }}
       />

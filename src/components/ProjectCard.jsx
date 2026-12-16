@@ -1,61 +1,45 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { FiGithub, FiExternalLink } from 'react-icons/fi';
+import { motion, useReducedMotion } from 'framer-motion';
+import { FiArrowUpRight } from 'react-icons/fi';
+import { ProjectLinks, ProjectPreview, ProjectTags } from './ProjectContent';
 
-const ProjectCard = ({ project, index }) => {
+export default function ProjectCard({ project, index, onSelect, ref }) {
+  const reduced = useReducedMotion();
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 50 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
-      className="h-full"
+    <motion.article
+      ref={ref}
+      layout={reduced ? false : 'position'}
+      initial={{ opacity: 0, y: reduced ? 0 : 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, transition: { duration: reduced ? 0 : 0.15 } }}
+      transition={reduced ? { duration: 0 } : { duration: 0.3, delay: Math.min(index * 0.04, 0.2) }}
+      className="min-w-0 h-full"
     >
-
-      <div
-        className="glass-dark bg-white dark:bg-slate-900/40 rounded-3xl overflow-hidden border border-slate-200 dark:border-white/10 flex flex-col h-full shadow-xl hover:shadow-[0_10px_40px_rgba(6,182,212,0.15)] transition-shadow duration-300"
-
-      >
-        <div className="project-image group">
-          <img
-            src={project.image?.trim()}
-            alt={project.title}
-            className={`transition-transform duration-500 ${
-              project.title === 'AtmosIQ' || project.imageFit === 'contain'
-                ? 'project-image-contain'
-                : 'project-image-cover group-hover:scale-105'
-            }`}
-          />
+      <div className="group relative bg-[#222627] rounded-3xl overflow-hidden border border-white/[0.08] hover:border-[#2DD881]/40 flex flex-col h-full transition-colors shadow-[0_12px_32px_rgba(0,0,0,0.28)]">
+        <div className="aspect-video bg-[#17191B] overflow-hidden border-b border-white/10">
+          <ProjectPreview project={project} />
         </div>
-
-        <div className="p-6 md:p-8 flex flex-col flex-grow relative z-10 -mt-8">
-          <h3 className="text-2xl font-bold text-slate-800 dark:text-white mb-3">{project.title}</h3>
-          <p className="text-sm text-slate-600 dark:text-slate-400 mb-6 flex-grow leading-relaxed">{project.description}</p>
-
-          <div className="flex flex-wrap gap-2 mb-8">
-            {project.tags.map((tag) => (
-              <span key={tag} className="px-3 py-1.5 text-xs font-semibold bg-primary/10 text-primary border border-primary/20 rounded-full shadow-sm">
-                {tag}
-              </span>
-            ))}
-          </div>
-
-          <div className="flex space-x-4 mt-auto">
-            {project.liveUrl && (
-              <a href={project.liveUrl} target="_blank" rel="noreferrer" className="flex items-center justify-center flex-1 py-3 rounded-xl bg-gradient-custom text-white transition-all text-sm font-bold shadow-[0_4px_14px_0_rgba(6,182,212,0.39)] hover:shadow-[0_6px_20px_rgba(6,182,212,0.6)] hover:-translate-y-1">
-                <FiExternalLink className="mr-2" size={18} /> Live Demo
-              </a>
-            )}
-            {project.githubUrl && (
-              <a href={project.githubUrl} target="_blank" rel="noreferrer" className="flex items-center justify-center flex-1 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-transparent hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-white transition-all text-sm font-bold hover:shadow-lg hover:-translate-y-1">
-                <FiGithub className="mr-2" size={18} /> GitHub
-              </a>
-            )}
+        <div className="flex flex-col flex-1 p-5 sm:p-6">
+          <p className="text-[11px] uppercase tracking-[0.14em] text-[#2DD881] font-semibold mb-2">{project.categories[0]}</p>
+          <h3 className="text-xl font-bold text-[#F8FAFC] group-hover:text-[#2DD881] transition-colors">{project.title}</h3>
+          <p className="mt-2 mb-5 text-sm text-[#BFC7C5] leading-relaxed">{project.description}</p>
+          <ProjectTags project={project} />
+          <div className="mt-auto pt-5">
+            <div className="flex flex-wrap gap-2 items-center pt-4 border-t border-white/10">
+              <button
+                type="button"
+                onClick={() => onSelect(project)}
+                aria-label={`View details for ${project.title}`}
+                className="inline-flex items-center gap-1 mr-auto py-2 text-sm font-semibold text-[#2DD881] cursor-pointer after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-[#2DD881] after:rounded-3xl"
+              >
+                Details <FiArrowUpRight />
+              </button>
+              <div className="relative flex flex-wrap gap-2 empty:hidden">
+                <ProjectLinks project={project} />
+              </div>
+            </div>
           </div>
         </div>
       </div>
-    </motion.div>
+    </motion.article>
   );
-};
-
-export default ProjectCard;
+}

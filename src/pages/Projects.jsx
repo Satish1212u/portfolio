@@ -1,178 +1,103 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import ProjectCard from '../components/ProjectCard';
+import ProjectDetailsModal from '../components/ProjectDetailsModal';
 
-const allProjects = [
-
-  {
-    title: 'Jeeva AI',
-    description: 'A production-ready Telegram AI health companion for multilingual health support, medical reports, prescriptions, medicine insights, and safety-focused assistance.',
-    tags: ['TypeScript', 'AI', 'Telegram', 'Gemini', 'Grok', 'OpenRouter', 'PostgreSQL', 'Prisma'],
-    category: 'AI / Healthcare',
-    image: 'jeeva.png',
-    liveUrl: 'https://jeeva-ai-lq7p.onrender.com',
-    githubUrl: 'https://github.com/Satish1212u/Jeeva-AI',
-  },
-  {
-    title: 'AtmosIQ',
-    description: 'A forecasting app using OpenWeather API with dynamic backgrounds based on the current weather condition.',
-    tags: ['JavaScript', 'API'],
-    category: 'AI / API',
-    image: 'Atmos.png',
-    imageFit: 'contain',
-    liveUrl: 'https://atmos-iq-chi.vercel.app/',
-    githubUrl: 'https://github.com/Satish1212u/AtmosIQ',
-  },
-
-  {
-    title: 'Aivra AI',
-    description: 'A text-based AI chatbot that provides instant answers across coding, maths, language, and writing.',
-    tags: ['React', 'Node.js', 'MongoDB'],
-    category: 'AI / API',
-    image: 'aivra ai img.png',
-    liveUrl: 'https://aviraai.netlify.app/',
-    githubUrl: 'https://github.com/Satish1212u/aivrachat',
-  },
-  {
-    title: 'Airexa-Ai',
-    description: 'A multi-feature AI platform offering chat, text classification, voice recognition, and image analysis in one place.',
-    tags: ['Next.js', 'OpenAI'],
-    category: 'AI / API',
-    image: 'Airexa img.png',
-    liveUrl: 'https://airexaai.vercel.app/',
-    githubUrl: 'https://github.com/Satish1212u/Airexaai',
-  },
-  {
-    title: 'JanSaathi Ai',
-    description: 'An AI-powered platform that helps users discover government schemes based on their personal needs.',
-    tags: ['React', 'Tailwind'],
-    category: 'AI / API',
-    image: 'Jansaathi img.png',
-    liveUrl: 'https://jansaathi.netlify.app/',
-    githubUrl: 'https://github.com/Satish1212u/jansaathi',
-  },
-  {
-    title: 'MediCare Services',
-    description: '“A smart healthcare web app that allows patients to discover and select hospitals based on services and availability',
-    tags: ['Java script', 'Tailwind css', 'Html', 'Framer Motion'],
-    category: 'Frontend',
-    image: ' Medicare img.png',
-    liveUrl: 'https://medicareservices.netlify.app/',
-    githubUrl: 'https://github.com/Satish1212u/Medicare',
-  },
-  {
-    title: 'Raksha Ai',
-    description: 'An AI-powered cybersecurity assistant that helps users detect scams, understand threats, and get step-by-step safety guidance.',
-    tags: ['HTML', 'CSS', 'JavaScript', 'Node.js', 'Express', 'API Integration'],
-    category: 'Full Stack',
-    image: 'Raksha Ai.png',
-    liveUrl: 'https://raksha-ai-hazel.vercel.app/',
-    githubUrl: 'https://github.com/Satish1212u/rakshaai-frontend',
-  },
-  {
-    title: 'HungerHubs',
-    description: 'A modern food delivery web application with fast search, category-based browsing, and an intuitive user interface for seamless ordering experience.',
-    tags: ['Next.js', 'Tailwind CSS', 'JavaScript'],
-    category: 'Frontend',
-    image: 'HungerHubs.png',
-    liveUrl: 'https://hungerhub-psi.vercel.app/',
-    githubUrl: 'https://github.com/Satish1212u/hungerhub',
-  },
-
-
-  {
-    title: 'ScholarLine',
-    description: 'A premium academic writing platform built with a modern UI/UX, service showcase sections, smooth animations, and responsive layouts for students and researchers.',
-    tags: ['React', 'Tailwind CSS', 'Framer Motion'],
-    category: 'Frontend',
-    image: 'scholarline.png',
-    liveUrl: 'https://www.scholar-line.com/',
-    githubUrl: 'https://github.com/Satish1212u/scholarline',
-  },
-
-  {
-    title: 'Beauty Ecommerce',
-    description: 'A beautiful, responsive e-commerce website for a beauty brand with a modern design and seamless user experience.',
-    tags: ['React', 'Tailwind CSS', 'JavaScript', 'Vite', 'Responsive Design'],
-    category: 'Frontend',
-    image: 'Beauty.png',
-    liveUrl: 'https://beauty-pink.vercel.app/',
-    githubUrl: 'https://github.com/Satish1212u/BEAUTY',
-  },
-
-];
-
-const categories = ['All', 'Frontend', 'Full Stack', 'AI / API'];
+import { categories, projectsFor } from '../data/projects';
 
 const Projects = () => {
-  const [filter, setFilter] = useState('All');
-
-  const filteredProjects = allProjects.filter(project =>
-    filter === 'All' ? true : project.category === filter
-  );
+  const [filter, setFilter] = useState(categories[0]);
+  const [selectedProject, setSelectedProject] = useState(null);
+  const filteredProjects = projectsFor(filter);
 
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="w-full flex flex-col pt-32 pb-24"
+      className="w-full flex flex-col bg-[#151F1D] pt-32 pb-24 relative overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="text-center mb-16">
-          <motion.h1
-            initial={{ y: -20, opacity: 0 }}
+      {/* Subtle Ambient Emerald Lighting */}
+      <div className="absolute top-16 left-1/2 -translate-x-1/2 w-[560px] h-[340px] bg-[#2DD881]/[0.05] rounded-full blur-[140px] pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+        <div className="text-center mb-7 sm:mb-14">
+          <motion.p
+            initial={{ y: -12, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            className="text-4xl md:text-5xl font-bold mb-4 text-slate-900 dark:text-white"
+            className="text-xs font-bold uppercase tracking-[0.2em] text-[#2DD881] mb-3"
+          >
+            PORTFOLIO
+          </motion.p>
+          <motion.h1
+            initial={{ y: -16, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            className="text-4xl md:text-5xl font-extrabold mb-4 text-[#F8FAFC] tracking-tight"
           >
             My <span className="text-gradient">Projects</span>
           </motion.h1>
           <motion.p
-            initial={{ y: -20, opacity: 0 }}
+            initial={{ y: -16, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.1 }}
-            className="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto"
+            transition={{ delay: 0.08 }}
+            className="text-base md:text-lg text-[#BFC7C5] max-w-2xl mx-auto leading-relaxed"
           >
-            A collection of my recent work showcasing my expertise in web development, from beautiful UI designs to complex full-stack applications.
+            Explore my work in cloud infrastructure, automation, AI and web development.
           </motion.p>
         </div>
 
-        {/* Filters */}
+        <select
+          aria-label="Filter projects by category"
+          value={filter}
+          onChange={event => setFilter(event.target.value)}
+          className="sm:hidden block w-full mb-7 px-4 py-3 rounded-xl bg-[#222627] border border-[#2DD881]/40 text-[#2DD881] font-semibold"
+        >
+          {categories.map(category => (
+            <option key={category} value={category}>{category} ({projectsFor(category).length})</option>
+          ))}
+        </select>
         <motion.div
-          initial={{ y: 20, opacity: 0 }}
+          initial={{ y: 16, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.2 }}
-          className="flex flex-wrap justify-center gap-4 mb-12"
+          transition={{ delay: 0.14 }}
+          className="hidden sm:flex flex-wrap justify-center gap-3 mb-12"
         >
           {categories.map((cat) => (
             <button
               key={cat}
+              type="button"
+              aria-pressed={filter === cat}
               onClick={() => setFilter(cat)}
-              className={`px-6 py-2.5 rounded-full font-medium transition-all duration-300 ${filter === cat
-                ? 'bg-gradient-custom text-white shadow-lg shadow-primary/30 scale-105'
-                : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
-                }`}
+              className={`px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-colors duration-200 cursor-pointer border ${
+                filter === cat
+                  ? 'bg-[#2DD881] border-transparent text-[#0B120F]'
+                  : 'bg-[#222627] border-white/10 text-[#BFC7C5] hover:border-[#2DD881]/40 hover:text-white'
+              }`}
             >
-              {cat}
+              {cat} <span className="ml-1 tabular-nums opacity-80">{projectsFor(cat).length}</span>
             </button>
           ))}
         </motion.div>
 
         {/* Projects Grid */}
-        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <AnimatePresence>
+        <div className="relative grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          <AnimatePresence mode="popLayout">
             {filteredProjects.map((project, index) => (
-              <ProjectCard key={project.title} project={project} index={index} />
+              <ProjectCard
+                key={project.title}
+                project={project}
+                index={index}
+                onSelect={setSelectedProject}
+              />
             ))}
           </AnimatePresence>
-        </motion.div>
-
-        {filteredProjects.length === 0 && (
-          <div className="text-center py-20 text-slate-500">
-            No projects found in this category.
-          </div>
-        )}
+        </div>
       </div>
+
+      <ProjectDetailsModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
     </motion.div>
   );
 };

@@ -11,7 +11,7 @@ const achievements = [
     tags: ['Hackathon', 'AI', 'Cybersecurity'],
     date: 'Feb 2025',
     image: '/certificates/hackforge.jpg',
-    fallbackImage: 'Certificate 1.png'
+    fallbackImage: '/Certificate 1.png',
   },
   {
     id: 2,
@@ -21,7 +21,7 @@ const achievements = [
     tags: ['IIT Delhi', 'Web Dev', 'Tryst'],
     date: 'Mar 2025',
     image: '/certificates/tryst.jpg',
-    fallbackImage: 'Certificate 2.png'
+    fallbackImage: '/Certificate 2.png',
   },
   {
     id: 3,
@@ -31,7 +31,7 @@ const achievements = [
     tags: ['Frontend', 'HackGround', 'India'],
     date: 'Jan 2025',
     image: '/certificates/hackground.jpg',
-    fallbackImage: 'Certificate 3.png'
+    fallbackImage: '/Certificate 3.png',
   },
   {
     id: 4,
@@ -41,136 +41,128 @@ const achievements = [
     tags: ['ParanoX', 'UI/UX', 'Development'],
     date: 'Dec 2024',
     image: '/certificates/paranox.jpg',
-    fallbackImage: 'Certificate 4.png'
-  }
+    fallbackImage: '/Certificate 4.png',
+  },
 ];
 
 const AchievementsSection = () => {
   const [selectedImage, setSelectedImage] = useState(null);
 
   return (
-    <section className="py-24 relative overflow-hidden bg-slate-950">
-      {/* Background Glow Effects */}
+    <section className="py-24 relative overflow-hidden bg-[#151F1D] border-t border-white/[0.06]">
+      {/* Subtle Ambient Emerald Glow */}
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px]" />
-        <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-purple-500/10 rounded-full blur-[100px]" />
+        <div className="absolute top-1/4 right-1/4 w-[460px] h-[360px] bg-[#2DD881]/[0.04] rounded-full blur-[130px]" />
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-
         {/* Section Header */}
         <div className="text-center mb-16">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium mb-6 shadow-[0_0_15px_rgba(6,182,212,0.1)]"
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#2DD881]/10 border border-[#2DD881]/25 text-[#2DD881] text-xs font-bold uppercase tracking-[0.16em] mb-4"
           >
-            <FiAward className="text-primary" />
-            <span className="tracking-wider uppercase text-xs">Achievements</span>
+            <FiAward size={14} />
+            <span>Achievements &amp; Certifications</span>
           </motion.div>
 
           <motion.h2
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-4xl md:text-5xl font-bold text-white mb-6 tracking-tight"
+            transition={{ delay: 0.08 }}
+            className="text-4xl md:text-5xl font-extrabold text-[#F8FAFC] mb-4 tracking-tight"
           >
-            Hackathons & <span className="text-gradient">Achievements</span>
+            Hackathons &amp; <span className="text-gradient">Achievements</span>
           </motion.h2>
 
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed"
+            transition={{ delay: 0.14 }}
+            className="text-base md:text-lg text-[#BFC7C5] max-w-2xl mx-auto leading-relaxed"
           >
             A showcase of my competitive programming journey, certifications, and successful hackathon participations across major platforms.
           </motion.p>
         </div>
 
         {/* Achievement Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
           {achievements.map((item, index) => (
             <motion.div
               key={item.id}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              whileHover={{ y: -5 }}
-              className="group relative glass-dark rounded-3xl p-1 overflow-hidden border border-white/5 hover:border-primary/50 transition-colors duration-500"
+              transition={{ duration: 0.45, delay: index * 0.08 }}
+              className="group bg-[#222627] rounded-3xl p-6 border border-white/[0.08] hover:border-[#2DD881]/40 transition-all duration-300 flex flex-col sm:flex-row gap-6 items-start shadow-[0_12px_32px_rgba(0,0,0,0.25)]"
             >
-              {/* Subtle hover glow inside border */}
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              {/* Thumbnail */}
+              <div
+                className="w-full sm:w-44 h-36 shrink-0 rounded-2xl overflow-hidden border border-white/[0.08] bg-[#17191B] relative cursor-pointer group/img"
+                onClick={() => setSelectedImage(item)}
+              >
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  onError={(e) => {
+                    e.target.onerror = null;
+                    e.target.src = item.fallbackImage;
+                  }}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover/img:scale-105"
+                />
+                <div className="absolute inset-0 bg-[#151F1D]/70 opacity-0 group-hover/img:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-xs">
+                  <FiExternalLink className="text-[#2DD881] text-2xl" />
+                </div>
+              </div>
 
-              <div className="relative bg-slate-900/50 rounded-[1.4rem] p-6 h-full flex flex-col sm:flex-row gap-6 items-start">
-
-                {/* Thumbnail */}
-                <div
-                  className="w-full sm:w-48 h-32 shrink-0 rounded-xl overflow-hidden border border-white/10 relative cursor-pointer group/img"
-                  onClick={() => setSelectedImage(item)}
-                >
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    onError={(e) => { e.target.onerror = null; e.target.src = item.fallbackImage; }}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover/img:scale-110"
-                  />
-                  {/* Overlay */}
-                  <div className="absolute inset-0 bg-slate-900/60 opacity-0 group-hover/img:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
-                    <FiExternalLink className="text-white text-2xl" />
-                  </div>
+              {/* Content */}
+              <div className="flex-1 flex flex-col h-full w-full">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <span className="text-[#2DD881] text-[11px] font-bold tracking-[0.14em] uppercase">
+                    {item.category}
+                  </span>
+                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#2DD881]/15 border border-[#2DD881]/30 text-[#2DD881] text-[11px] font-semibold">
+                    <FiCalendar className="mr-1" size={11} />
+                    {item.date}
+                  </span>
                 </div>
 
-                {/* Content */}
-                <div className="flex-1 flex flex-col h-full">
-                  <div className="mb-2">
-                    <span className="text-primary text-xs font-semibold tracking-wider uppercase mb-1 block">
-                      {item.category}
-                    </span>
-                    <h3 className="text-xl font-bold text-white group-hover:text-primary transition-colors">
-                      {item.title}
-                    </h3>
+                <h3 className="text-lg sm:text-xl font-bold text-[#F8FAFC] group-hover:text-[#2DD881] transition-colors mb-2">
+                  {item.title}
+                </h3>
+
+                <p className="text-sm text-[#BFC7C5] mb-4 leading-relaxed">
+                  {item.description}
+                </p>
+
+                <div className="mt-auto pt-4 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-wrap gap-1.5">
+                    {item.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-2.5 py-1 rounded-full bg-[#17191B] text-[#BFC7C5] text-[11px] font-medium border border-white/[0.08]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
                   </div>
 
-                  <p className="text-sm text-slate-400 mb-4 line-clamp-2">
-                    {item.description}
-                  </p>
-
-                  <div className="mt-auto pt-4 border-t border-white/5 flex flex-col gap-4">
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                      <div className="flex flex-wrap gap-2">
-                        {item.tags.map(tag => (
-                          <span key={tag} className="px-2.5 py-1 rounded-md bg-white/5 text-slate-300 text-xs border border-white/10">
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-
-                      <div className="flex items-center text-slate-500 text-xs font-medium">
-                        <FiCalendar className="mr-1.5" />
-                        {item.date}
-                      </div>
-                    </div>
-
-                    <button
-                      onClick={() => setSelectedImage(item)}
-                      className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-white/5 hover:bg-primary/10 text-white hover:text-primary border border-white/10 hover:border-primary/30 transition-all duration-300 text-sm font-semibold flex items-center justify-center gap-2 group/btn"
-                    >
-                      View Certificate
-                      <FiExternalLink className="group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5 transition-transform" />
-                    </button>
-                  </div>
+                  <button
+                    onClick={() => setSelectedImage(item)}
+                    className="px-4 py-2 rounded-full bg-[#17191B] hover:bg-[#2DD881] text-[#F8FAFC] hover:text-[#0B120F] border border-white/[0.1] hover:border-transparent transition-all duration-200 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <span>View Certificate</span>
+                    <FiExternalLink size={13} />
+                  </button>
                 </div>
-
               </div>
             </motion.div>
           ))}
         </div>
-
       </div>
 
       {/* Fullscreen Certificate Modal */}
@@ -181,41 +173,51 @@ const AchievementsSection = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedImage(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md"
           >
             <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
+              initial={{ scale: 0.94, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
-              transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              className="relative max-w-4xl w-full glass-dark rounded-2xl p-2 border border-white/10 shadow-2xl"
-              onClick={e => e.stopPropagation()}
+              exit={{ scale: 0.94, opacity: 0 }}
+              transition={{ type: 'spring', damping: 26, stiffness: 320 }}
+              className="relative max-w-4xl w-full bg-[#222627] rounded-3xl p-3 border border-white/[0.1] shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
             >
               <button
                 onClick={() => setSelectedImage(null)}
-                className="absolute -top-12 right-0 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
+                aria-label="Close modal"
+                className="absolute -top-12 right-0 p-2.5 rounded-full bg-[#222627] hover:bg-[#2DD881] text-[#F8FAFC] hover:text-[#0B120F] border border-white/10 transition-colors cursor-pointer"
               >
-                <FiX size={24} />
+                <FiX size={20} />
               </button>
 
-              <div className="rounded-xl overflow-hidden bg-slate-900 border border-white/5">
+              <div className="rounded-2xl overflow-hidden bg-[#17191B] border border-white/[0.06]">
                 <img
                   src={selectedImage.image}
                   alt={selectedImage.title}
-                  onError={(e) => { e.target.onerror = null; e.target.src = selectedImage.fallbackImage; }}
-                  className="w-full h-auto max-h-[80vh] object-contain"
+                  onError={(e) => {
+                    e.target.onerror = null;
+                    e.target.src = selectedImage.fallbackImage;
+                  }}
+                  className="w-full h-auto max-h-[75vh] object-contain"
                 />
               </div>
 
-              <div className="absolute bottom-6 left-6 right-6 p-4 rounded-xl bg-slate-950/80 backdrop-blur-md border border-white/10 text-center">
-                <h3 className="text-xl font-bold text-white mb-1">{selectedImage.title}</h3>
-                <p className="text-primary text-sm font-medium">{selectedImage.category}</p>
+              <div className="mt-3 px-4 py-3 rounded-2xl bg-[#17191B] border border-white/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h3 className="text-lg font-bold text-[#F8FAFC]">{selectedImage.title}</h3>
+                  <p className="text-[#2DD881] text-xs font-semibold uppercase tracking-wider">
+                    {selectedImage.category}
+                  </p>
+                </div>
+                <span className="px-3 py-1 rounded-full bg-[#2DD881]/15 border border-[#2DD881]/30 text-[#2DD881] text-xs font-semibold w-fit">
+                  {selectedImage.date}
+                </span>
               </div>
             </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
-
     </section>
   );
 };

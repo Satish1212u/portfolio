@@ -3,11 +3,11 @@ import { motion } from 'framer-motion';
 
 const Loader = () => {
   return (
-    <div className="flex items-center justify-center min-h-[50vh] w-full">
+    <div className="flex items-center justify-center min-h-[60vh] w-full bg-[#151F1D]">
       <motion.div
-        className="w-16 h-16 border-4 border-primary border-t-transparent rounded-full animate-spin"
+        className="w-12 h-12 border-[3px] border-[#2DD881] border-t-transparent rounded-full"
         animate={{ rotate: 360 }}
-        transition={{ repeat: Infinity, duration: 1, ease: 'linear' }}
+        transition={{ repeat: Infinity, duration: 0.9, ease: 'linear' }}
       />
     </div>
   );

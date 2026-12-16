@@ -1,0 +1,35 @@
+﻿export const experiences = [
+  {
+    id: 'synent',
+    organization: 'Synent Technologies',
+    title: 'Web Development & Designing Intern',
+    period: 'Nov 2026–Present',
+    location: 'Remote',
+    current: true,
+    description: 'Build responsive web projects using HTML, CSS, and JavaScript. Use GitHub for version control and document project demos.',
+  },
+  {
+    id: 'oasis',
+    organization: 'Oasis Infobyte',
+    title: 'Web Development & Designing Intern',
+    period: 'Aug–Sep 2026',
+    location: 'Remote',
+    description: 'Built a JavaScript calculator and a responsive tribute page for Dr. A. P. J. Abdul Kalam.',
+  },
+  {
+    id: 'etasha',
+    organization: 'ETASHA Society',
+    title: 'Monitoring & Evaluation Intern',
+    period: 'Summer 2026',
+    location: 'Hybrid',
+    description: 'Supported program reporting through spreadsheet automation, data cleaning, and Google Forms testing.',
+  },
+  {
+    id: 'sysslan-frontend',
+    organization: 'Sysslan IT Solutions',
+    title: 'Frontend Developer Intern',
+    period: 'Apr–May 2026',
+    location: 'Remote',
+    description: 'Built Zyvora Furnicher, a responsive e-commerce frontend with a product catalog, shopping cart, and interactive forms.',
+  },
+];

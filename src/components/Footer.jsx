@@ -1,210 +1,234 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FiGithub, FiLinkedin, FiInstagram, FiArrowUpRight, FiMail, FiSend } from 'react-icons/fi';
-import { FaWhatsapp } from "react-icons/fa";
+import { FiGithub, FiLinkedin, FiInstagram, FiArrowUpRight, FiMail, FiSend, FiCheck } from 'react-icons/fi';
+import { FaWhatsapp } from 'react-icons/fa';
 
-const footerProjects = [
-  { name: 'Raksha AI', desc: 'Cybersecurity Assistant', url: '#' },
-  { name: 'Airexa AI', desc: 'Intelligent AI Platform', url: '#' },
-  { name: 'Beauty Store', desc: 'Modern E-commerce', url: '#' },
-  { name: 'HungerHubs', desc: 'Food Delivery System', url: '#' }
-];
+import { featuredProjects } from '../data/projects';
+
+const footerProjects = featuredProjects.filter(project => project.liveUrl || project.githubUrl).slice(0, 4);
 
 const Footer = () => {
+  const [newsletterEmail, setNewsletterEmail] = useState('');
+  const [subscribed, setSubscribed] = useState(false);
+
   const handleScrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleNewsletterSubmit = (e) => {
+    e.preventDefault();
+    if (!newsletterEmail.trim()) return;
+    setSubscribed(true);
+    setNewsletterEmail('');
+    setTimeout(() => setSubscribed(false), 4000);
+  };
+
   return (
-    <footer className="w-full relative overflow-hidden bg-slate-950 text-slate-300 pt-32 pb-12 font-sans border-t border-white/5">
-      {/* Dynamic Background Elements */}
-      <div className="absolute inset-0 opacity-[0.04] mix-blend-overlay pointer-events-none z-0" />
+    <footer className="w-full relative overflow-hidden bg-[#17191B] text-[#BFC7C5] pt-24 pb-12 border-t border-white/[0.08]">
+      {/* Subtle Emerald Ambient Lighting */}
+      <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[680px] h-[340px] rounded-full bg-[#2DD881]/[0.06] blur-[140px] pointer-events-none" />
+      <div className="absolute bottom-0 right-0 w-[420px] h-[420px] rounded-full bg-[#10B981]/[0.04] blur-[130px] pointer-events-none" />
 
-      {/* Floating Glowing Orbs */}
-      <div className="absolute top-[-10%] left-[-10%] w-[600px] h-[600px] rounded-full bg-blue-600/20 blur-[150px] pointer-events-none mix-blend-screen animate-pulse" style={{ animationDuration: '8s' }} />
-      <div className="absolute bottom-[-20%] right-[-10%] w-[700px] h-[700px] rounded-full bg-purple-600/20 blur-[150px] pointer-events-none mix-blend-screen animate-pulse" style={{ animationDuration: '10s', animationDelay: '2s' }} />
-      <div className="absolute top-[40%] left-[50%] w-[400px] h-[400px] rounded-full bg-cyan-500/10 blur-[120px] pointer-events-none mix-blend-screen animate-pulse" style={{ animationDuration: '12s', animationDelay: '1s' }} />
-
-      <div className="w-full max-w-7xl mx-auto px-6 lg:px-8 relative z-10 flex flex-col">
-
-        {/* Massive CTA Hero Area */}
-        <div className="flex flex-col items-center justify-center text-center mb-32 space-y-8">
-          <div className="inline-flex items-center px-4 py-2 rounded-full bg-white/5 border border-white/10 text-blue-400 text-sm font-medium mb-4 backdrop-blur-md shadow-[0_0_20px_rgba(59,130,246,0.15)]">
-            <span className="w-2 h-2 rounded-full bg-blue-500 animate-ping mr-3" />
-            <span className="w-2 h-2 rounded-full bg-blue-500 absolute ml-4" /> {/* Static dot underneath ping */}
-            <span className="ml-5">Available for freelance work</span>
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col">
+        {/* Top CTA Banner */}
+        <div className="flex flex-col items-center justify-center text-center mb-20 space-y-6">
+          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#2DD881]/10 border border-[#2DD881]/25 text-[#BDF9D8] text-xs font-semibold tracking-[0.14em] uppercase">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#2DD881] opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#2DD881]" />
+            </span>
+            <span>Available for freelance work</span>
           </div>
 
-          <h2 className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-100 to-slate-400 leading-tight">
-            Let’s Build Something <br className="hidden md:block" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500 animate-gradient-x">Amazing</span> Together <span className="inline-block animate-bounce drop-shadow-[0_0_20px_rgba(255,255,255,0.3)]">🚀</span>
+          <h2 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-[#F8FAFC] leading-tight max-w-3xl">
+            Let’s Build Something{' '}
+            <span className="text-gradient">Amazing</span> Together
           </h2>
 
-          <p className="text-slate-400 max-w-2xl text-lg md:text-xl font-light leading-relaxed">
-            I craft high-performance, visually stunning digital experiences. Ready to transform your boldest ideas into next-generation web realities.
+          <p className="text-[#BFC7C5] max-w-2xl text-base md:text-lg leading-relaxed">
+            I craft high-performance, visually refined digital experiences. Ready to transform your ideas into modern web applications.
           </p>
 
           <Link
             onClick={handleScrollToTop}
             to="/contact"
-            className="group relative inline-flex items-center justify-center px-10 py-5 font-bold text-white transition-all duration-500 rounded-full mt-4 overflow-hidden shadow-[0_0_40px_rgba(59,130,246,0.3)] hover:shadow-[0_0_60px_rgba(168,85,247,0.5)] hover:-translate-y-1"
+            className="group inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-[#2DD881] hover:bg-[#25C474] text-[#0B120F] font-bold text-sm tracking-wide transition-all duration-300 shadow-[0_8px_24px_rgba(45,216,129,0.22)] hover:shadow-[0_10px_28px_rgba(45,216,129,0.36)] hover:-translate-y-0.5"
           >
-            <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-blue-600 to-purple-600 transition-all duration-500 group-hover:scale-110" />
-            <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-purple-600 to-blue-600 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            <span className="relative z-10 flex items-center text-lg tracking-wide">
-              Start a Project
-              <FiArrowUpRight className="ml-3 transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-300" size={24} />
-            </span>
+            <span>Start a Project</span>
+            <FiArrowUpRight className="ml-2 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" size={18} />
           </Link>
         </div>
 
-        {/* 4 Modern Columns */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 mb-24 relative">
-
-          {/* 1. Branding Section (Span 3) */}
-          <div className="lg:col-span-4 flex flex-col space-y-6">
-            <Link to="/" onClick={handleScrollToTop} className="text-4xl font-black tracking-tighter text-white inline-block hover:scale-105 origin-left transition-transform duration-300">
-              Satish Gupta<span className="text-blue-500">.</span>
+        {/* 4 Columns */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 mb-16 pb-16 border-b border-white/[0.08]">
+          {/* 1. Branding Section */}
+          <div className="lg:col-span-4 flex flex-col space-y-5">
+            <Link
+              to="/"
+              onClick={handleScrollToTop}
+              className="text-3xl font-extrabold tracking-tight text-[#F8FAFC] inline-flex items-center w-fit"
+            >
+              Satish Gupta<span className="text-[#2DD881]">.</span>
             </Link>
-            <p className="text-slate-400 text-base leading-relaxed font-light pr-4">
-              Frontend architect crafting high-performance, premium web applications. Turning complex problems into elegant, user-centric solutions with modern technologies.
+            <p className="text-[#BFC7C5] text-sm md:text-base leading-relaxed pr-4">
+              Frontend architect crafting high-performance, responsive web applications. Turning complex problems into clean, user-centric solutions with modern technologies.
             </p>
-            <div className="flex items-center space-x-4 pt-4">
+            <div className="flex items-center gap-3 pt-2">
               {[
-                { icon: FiGithub, url: 'https://github.com/Satish1212u' },
-                { icon: FiLinkedin, url: 'https://www.linkedin.com/in/satish-gupta4141?utm_source=share_via&utm_content=profile&utm_medium=member_android' },
-                { icon: FaWhatsapp, url: 'https://wa.me/918860987442' },
-                { icon: FiInstagram, url: 'https://www.instagram.com/satish_gupta4141?igsh=cDFxdXhnb3V5ZnR6/' },
+                { icon: FiGithub, url: 'https://github.com/Satish1212u', label: 'GitHub' },
+                { icon: FiLinkedin, url: 'https://www.linkedin.com/in/satish-gupta4141?utm_source=share_via&utm_content=profile&utm_medium=member_android', label: 'LinkedIn' },
+                { icon: FaWhatsapp, url: 'https://wa.me/918860987442', label: 'WhatsApp' },
+                { icon: FiInstagram, url: 'https://www.instagram.com/satish_gupta4141?igsh=cDFxdXhnb3V5ZnR6/', label: 'Instagram' },
               ].map((social, idx) => (
                 <a
                   key={idx}
                   href={social.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="group relative flex items-center justify-center w-12 h-12 rounded-full bg-white/5 border border-white/10 text-slate-300 hover:text-white transition-all duration-300 hover:-translate-y-2 overflow-hidden shadow-lg"
+                  aria-label={social.label}
+                  className="w-10 h-10 rounded-full bg-[#222627] border border-white/[0.08] text-[#BFC7C5] hover:text-[#2DD881] hover:border-[#2DD881]/50 flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5"
                 >
-                  <div className="absolute inset-0 bg-gradient-to-tr from-blue-600 to-purple-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                  <social.icon size={20} className="relative z-10 group-hover:scale-110 transition-transform duration-300" />
+                  <social.icon size={17} />
                 </a>
               ))}
             </div>
           </div>
 
-          {/* 2. Navigation (Span 2) */}
-          <div className="lg:col-span-2 flex flex-col space-y-6">
-            <h3 className="text-white font-bold text-lg tracking-wider uppercase text-xs">Navigation</h3>
-            <div className="flex flex-col space-y-4">
-              {['Home', 'About', 'Projects', 'Contact'].map((link) => (
+          {/* 2. Navigation */}
+          <div className="lg:col-span-2 flex flex-col space-y-5">
+            <h3 className="text-[#2DD881] font-bold tracking-[0.16em] uppercase text-xs">Navigation</h3>
+            <div className="flex flex-col space-y-3">
+              {[
+                { label: 'Home', path: '/' },
+                { label: 'About', path: '/about' },
+                { label: 'Services', path: '/services' },
+                { label: 'Skills', path: '/skills' },
+                { label: 'Projects', path: '/projects' },
+                { label: 'Contact', path: '/contact' },
+              ].map((link) => (
                 <Link
-                  key={link}
+                  key={link.label}
                   onClick={handleScrollToTop}
-                  to={link === 'Home' ? '/' : `/${link.toLowerCase()}`}
-                  className="group w-fit text-slate-400 hover:text-white transition-colors duration-300 text-base flex items-center font-medium"
+                  to={link.path}
+                  className="w-fit text-[#BFC7C5] hover:text-[#2DD881] transition-colors duration-200 text-sm font-medium"
                 >
-                  <span className="relative overflow-hidden pb-1">
-                    {link}
-                    <span className="absolute bottom-0 left-0 w-full h-[2px] bg-gradient-to-r from-blue-500 to-purple-500 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300 ease-out" />
-                  </span>
+                  {link.label}
                 </Link>
               ))}
             </div>
           </div>
 
-          {/* 3. Featured Projects (Span 4) */}
-          <div className="lg:col-span-4 flex flex-col space-y-6">
-            <h3 className="text-white font-bold text-lg tracking-wider uppercase text-xs">Featured Work</h3>
-            <div className="flex flex-col space-y-3">
+          {/* 3. Featured Work */}
+          <div className="lg:col-span-4 flex flex-col space-y-5">
+            <h3 className="text-[#2DD881] font-bold tracking-[0.16em] uppercase text-xs">Featured Work</h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
               {footerProjects.map((project, i) => (
                 <a
                   key={i}
-                  href={project.url}
-                  onClick={(e) => {
-                    if (project.url === '#') e.preventDefault();
-                    handleScrollToTop();
-                  }}
-                  className="group relative block p-[1px] rounded-2xl bg-gradient-to-b from-white/10 to-transparent hover:from-blue-500/50 hover:to-purple-500/50 transition-all duration-500 hover:-translate-y-1 shadow-lg"
+                  href={project.liveUrl || project.githubUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group flex items-center justify-between p-3.5 rounded-2xl bg-[#222627] border border-white/[0.08] hover:border-[#2DD881]/40 transition-all duration-200 hover:-translate-y-0.5"
                 >
-                  <div className="relative flex items-center justify-between p-4 rounded-[15px] bg-slate-900/80 backdrop-blur-xl border border-white/5 overflow-hidden">
-                    <div className="absolute inset-0 bg-gradient-to-r from-blue-500/10 to-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                    <div className="relative z-10">
-                      <h4 className="text-white font-bold text-base mb-1 group-hover:text-blue-400 transition-colors">{project.name}</h4>
-                      <p className="text-slate-400 text-sm font-light">{project.desc}</p>
-                    </div>
-                    <div className="relative z-10 w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center transform group-hover:scale-110 group-hover:bg-blue-500 group-hover:border-transparent group-hover:text-white group-hover:shadow-[0_0_15px_rgba(59,130,246,0.5)] transition-all duration-300">
-                      <FiArrowUpRight size={18} />
-                    </div>
+                  <div>
+                    <h4 className="text-[#F8FAFC] font-semibold text-sm group-hover:text-[#2DD881] transition-colors">
+                      {project.title}
+                    </h4>
+                    <p className="text-[#BFC7C5] text-xs mt-0.5">{project.categories[0]}</p>
+                  </div>
+                  <div className="w-8 h-8 rounded-full bg-[#17191B] border border-white/[0.08] flex items-center justify-center text-[#BFC7C5] group-hover:bg-[#2DD881] group-hover:text-[#0B120F] group-hover:border-transparent transition-all duration-200">
+                    <FiArrowUpRight size={15} />
                   </div>
                 </a>
               ))}
             </div>
           </div>
 
-          {/* 4. Contact Section (Span 2) */}
-          <div className="lg:col-span-2 flex flex-col space-y-6">
-            <h3 className="text-white font-bold text-lg tracking-wider uppercase text-xs">Contact</h3>
-            <div className="group relative p-[1px] rounded-2xl bg-gradient-to-br from-white/20 to-transparent overflow-hidden">
-              <div className="relative flex flex-col p-5 rounded-[15px] bg-slate-900/90 backdrop-blur-xl border border-white/5">
-                <FiMail className="text-blue-400 mb-3" size={24} />
-                <p className="text-slate-400 text-sm mb-1 font-light">Drop me a line</p>
-                <a href="mailto:satishgupta6796@gmail.com" className="text-white font-medium text-sm break-all hover:text-blue-400 transition-colors">
+          {/* 4. Direct Contact */}
+          <div className="lg:col-span-2 flex flex-col space-y-5">
+            <h3 className="text-[#2DD881] font-bold tracking-[0.16em] uppercase text-xs">Contact</h3>
+            <div className="flex flex-col p-5 rounded-2xl bg-[#222627] border border-white/[0.08] space-y-3">
+              <div className="w-10 h-10 rounded-xl bg-[#2DD881]/15 border border-[#2DD881]/25 text-[#2DD881] flex items-center justify-center">
+                <FiMail size={18} />
+              </div>
+              <div>
+                <p className="text-[#BFC7C5] text-xs mb-1">Drop me a line</p>
+                <a
+                  href="mailto:satishgupta6796@gmail.com"
+                  className="text-[#F8FAFC] font-medium text-sm break-all hover:text-[#2DD881] transition-colors"
+                >
                   satishgupta6796@gmail.com
                 </a>
               </div>
+              <Link
+                to="/contact"
+                onClick={handleScrollToTop}
+                className="text-xs font-semibold text-[#2DD881] hover:text-[#BDF9D8] inline-flex items-center gap-1 pt-1 transition-colors"
+              >
+                Send a message <FiArrowUpRight size={14} />
+              </Link>
             </div>
           </div>
-
         </div>
 
-        {/* Premium Newsletter Section */}
-        <div className="w-full max-w-4xl mx-auto mb-20 relative">
-          <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-purple-600 rounded-3xl blur-2xl opacity-20 pointer-events-none" />
-          <div className="relative p-[1px] rounded-3xl bg-gradient-to-b from-white/20 to-white/5 overflow-hidden shadow-2xl">
-            <div className="relative bg-[#020617]/80 backdrop-blur-2xl rounded-[23px] px-6 py-12 md:p-12 flex flex-col items-center text-center">
-              <div className="w-16 h-16 rounded-full bg-gradient-to-br from-blue-500/20 to-purple-500/20 border border-white/10 flex items-center justify-center mb-6 shadow-[inset_0_0_20px_rgba(255,255,255,0.05)]">
-                <FiSend size={28} className="text-white transform -translate-y-0.5 translate-x-0.5 drop-shadow-[0_0_10px_rgba(255,255,255,0.5)]" />
-              </div>
-              <h3 className="text-2xl md:text-3xl font-black text-white mb-3 tracking-tight">Stay in the Loop</h3>
-              <p className="text-slate-400 text-base md:text-lg mb-8 max-w-md font-light">
-                Join my premium newsletter for the latest frontend engineering insights, project updates, and exclusive resources.
-              </p>
+        {/* Newsletter Section */}
+        <div className="w-full max-w-4xl mx-auto mb-14">
+          <div className="rounded-3xl bg-[#222627] border border-white/[0.08] px-6 py-10 md:p-10 flex flex-col items-center text-center relative overflow-hidden">
+            <div className="absolute -top-16 left-1/2 -translate-x-1/2 w-64 h-32 bg-[#2DD881]/10 blur-3xl pointer-events-none" />
+            <div className="w-12 h-12 rounded-2xl bg-[#2DD881]/15 border border-[#2DD881]/25 flex items-center justify-center mb-5 text-[#2DD881]">
+              <FiSend size={20} />
+            </div>
+            <h3 className="text-2xl font-bold text-[#F8FAFC] mb-2 tracking-tight">Stay in the Loop</h3>
+            <p className="text-[#BFC7C5] text-sm md:text-base mb-6 max-w-md">
+              Join my newsletter for frontend engineering insights, project updates, and new releases.
+            </p>
 
-              <form className="w-full max-w-lg relative flex flex-col sm:flex-row items-center gap-3" onSubmit={(e) => e.preventDefault()}>
-                <div className="relative w-full">
-                  <div className="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none">
-                    <FiMail className="text-slate-500" size={18} />
-                  </div>
-                  <input
-                    type="email"
-                    placeholder="Enter your best email..."
-                    className="w-full bg-white/5 border border-white/10 rounded-full pl-12 pr-6 py-4 text-base text-white placeholder-slate-500 focus:outline-none focus:border-blue-500/50 focus:bg-white/10 focus:ring-2 focus:ring-blue-500/20 transition-all duration-300 shadow-inner"
-                    required
-                  />
+            <form
+              className="w-full max-w-lg flex flex-col sm:flex-row items-center gap-3"
+              onSubmit={handleNewsletterSubmit}
+            >
+              <div className="relative w-full">
+                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                  <FiMail className="text-[#BFC7C5]/60" size={16} />
                 </div>
-                <button
-                  type="submit"
-                  className="w-full sm:w-auto px-8 py-4 rounded-full bg-white text-slate-950 text-base font-bold hover:bg-slate-200 hover:shadow-[0_0_30px_rgba(255,255,255,0.3)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 flex-shrink-0 flex items-center justify-center"
-                >
-                  Subscribe
-                </button>
-              </form>
-            </div>
+                <input
+                  type="email"
+                  value={newsletterEmail}
+                  onChange={(e) => setNewsletterEmail(e.target.value)}
+                  placeholder="Enter your best email..."
+                  className="w-full bg-[#17191B] border border-white/[0.08] rounded-full pl-11 pr-5 py-3.5 text-sm text-[#F8FAFC] placeholder-[#BFC7C5]/50 focus:outline-none focus:border-[#2DD881]/60 transition-colors"
+                  required
+                />
+              </div>
+              <button
+                type="submit"
+                className="w-full sm:w-auto px-7 py-3.5 rounded-full bg-[#2DD881] hover:bg-[#25C474] text-[#0B120F] text-sm font-bold transition-all duration-200 flex-shrink-0 flex items-center justify-center gap-2 cursor-pointer"
+              >
+                {subscribed ? (
+                  <>
+                    <FiCheck size={16} />
+                    Subscribed
+                  </>
+                ) : (
+                  'Subscribe'
+                )}
+              </button>
+            </form>
           </div>
         </div>
 
-        {/* Minimal Bottom Bar */}
-        <div className="w-full pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center text-sm text-slate-500 space-y-4 md:space-y-0">
-          <p className="font-light tracking-wide">
+        {/* Bottom Bar */}
+        <div className="w-full pt-8 border-t border-white/[0.08] flex flex-col md:flex-row justify-between items-center text-xs sm:text-sm text-[#BFC7C5] gap-4">
+          <p>
             &copy; {new Date().getFullYear()} Satish Gupta. All rights reserved.
           </p>
-          <div className="flex items-center space-x-2 font-light tracking-wide bg-white/5 px-4 py-2 rounded-full border border-white/5">
+          <div className="flex items-center gap-2 bg-[#222627] px-4 py-2 rounded-full border border-white/[0.08]">
             <span>Built with</span>
-            <span className="text-white font-medium">React</span>
-            <span>&</span>
-            <span className="text-blue-400 font-medium">Tailwind CSS</span>
-            <span className="animate-pulse text-red-500 ml-1">❤️</span>
+            <span className="text-[#F8FAFC] font-medium">React</span>
+            <span>&amp;</span>
+            <span className="text-[#2DD881] font-medium">Tailwind CSS</span>
           </div>
         </div>
-
       </div>
     </footer>
   );

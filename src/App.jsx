@@ -21,7 +21,7 @@ function App() {
   const location = useLocation();
 
   return (
-    <div className="relative min-h-screen flex flex-col overflow-hidden bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-100 transition-colors duration-300">
+    <div className="relative min-h-screen flex flex-col overflow-x-clip bg-[#151F1D] text-[#F8FAFC] selection:bg-[#2DD881]/30 selection:text-[#BDF9D8]">
       <ScrollToTop />
       <Cursor />
       <Navbar />
@@ -35,7 +35,6 @@ function App() {
               <Route path="/projects" element={<Projects />} />
               <Route path="/skills" element={<Skills />} />
               <Route path="/services" element={<Services />} />
-
               <Route path="/contact" element={<Contact />} />
             </Routes>
           </AnimatePresence>

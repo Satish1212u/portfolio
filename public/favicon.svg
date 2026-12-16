@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <defs>
+    <radialGradient id="emeraldGlow" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#2DD881" stop-opacity="0.16" />
+      <stop offset="65%" stop-color="#10B981" stop-opacity="0.04" />
+      <stop offset="100%" stop-color="#0B0F0D" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2DD881" stop-opacity="0.28" />
+      <stop offset="50%" stop-color="#10B981" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#2DD881" stop-opacity="0.22" />
+    </linearGradient>
+    <linearGradient id="sgGrad" x1="20%" y1="15%" x2="80%" y2="85%">
+      <stop offset="0%" stop-color="#5CF0A5" />
+      <stop offset="48%" stop-color="#2DD881" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded Square Obsidian Background (~20% radius) -->
+  <rect width="512" height="512" rx="102" fill="#0B0F0D" />
+  <rect width="512" height="512" rx="102" fill="url(#emeraldGlow)" />
+  <rect x="8" y="8" width="496" height="496" rx="94" stroke="url(#borderGrad)" stroke-width="2.5" />
+
+  <!-- Extra-Bold Geometric "SG" Monogram -->
+  <g stroke="url(#sgGrad)" stroke-width="44" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Letter S -->
+    <path d="M 200 193 C 189 173, 167 167, 147 167 C 117 167, 97 185, 97 210 C 97 238, 123 248, 155 256 C 187 264, 209 276, 209 303 C 209 330, 185 347, 151 347 C 125 347, 103 338, 92 320" />
+
+    <!-- Letter G -->
+    <path d="M 404 195 C 389 175, 368 167, 344 167 C 298 167, 270 205, 270 257 C 270 309, 300 347, 348 347 C 384 347, 411 326, 418 292 L 418 262 L 356 262" />
+  </g>
+</svg>
