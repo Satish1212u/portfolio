@@ -12,7 +12,7 @@ const Footer = () => {
   const [subscribed, setSubscribed] = useState(false);
 
   const handleScrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
   const handleNewsletterSubmit = (e) => {
@@ -24,7 +24,7 @@ const Footer = () => {
   };
 
   return (
-    <footer className="w-full relative overflow-hidden bg-[#17191B] text-[#BFC7C5] pt-24 pb-12 border-t border-white/[0.08]">
+    <footer className="w-full relative overflow-hidden bg-[#17191B] text-[#BFC7C5] pt-24 pb-[var(--dock-clearance)] border-t border-white/[0.08]">
       {/* Subtle Emerald Ambient Lighting */}
       <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[680px] h-[340px] rounded-full bg-[#2DD881]/[0.06] blur-[140px] pointer-events-none" />
       <div className="absolute bottom-0 right-0 w-[420px] h-[420px] rounded-full bg-[#10B981]/[0.04] blur-[130px] pointer-events-none" />

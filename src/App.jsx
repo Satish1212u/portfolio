@@ -1,6 +1,6 @@
 import React, { Suspense, lazy } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
-import { AnimatePresence } from 'framer-motion';
+import { AnimatePresence, MotionConfig } from 'framer-motion';
 
 // Layout components
 import Navbar from './components/Navbar';
@@ -21,28 +21,30 @@ function App() {
   const location = useLocation();
 
   return (
-    <div className="relative min-h-screen flex flex-col overflow-x-clip bg-[#151F1D] text-[#F8FAFC] selection:bg-[#2DD881]/30 selection:text-[#BDF9D8]">
-      <ScrollToTop />
-      <Cursor />
-      <Navbar />
+    <MotionConfig reducedMotion="user">
+      <div className="relative min-h-screen flex flex-col overflow-x-clip bg-[#151F1D] text-[#F8FAFC] selection:bg-[#2DD881]/30 selection:text-[#BDF9D8]">
+        <ScrollToTop />
+        <Cursor />
+        <Navbar />
 
-      <main className="flex-grow flex flex-col w-full relative z-10">
-        <Suspense fallback={<Loader />}>
-          <AnimatePresence mode="wait">
-            <Routes location={location} key={location.pathname}>
-              <Route path="/" element={<Home />} />
-              <Route path="/about" element={<About />} />
-              <Route path="/projects" element={<Projects />} />
-              <Route path="/skills" element={<Skills />} />
-              <Route path="/services" element={<Services />} />
-              <Route path="/contact" element={<Contact />} />
-            </Routes>
-          </AnimatePresence>
-        </Suspense>
-      </main>
+        <main className="flex-grow flex flex-col w-full relative">
+          <Suspense fallback={<Loader />}>
+            <AnimatePresence mode="wait">
+              <Routes location={location} key={location.pathname}>
+                <Route path="/" element={<Home />} />
+                <Route path="/about" element={<About />} />
+                <Route path="/projects" element={<Projects />} />
+                <Route path="/skills" element={<Skills />} />
+                <Route path="/services" element={<Services />} />
+                <Route path="/contact" element={<Contact />} />
+              </Routes>
+            </AnimatePresence>
+          </Suspense>
+        </main>
 
-      <Footer />
-    </div>
+        <Footer />
+      </div>
+    </MotionConfig>
   );
 }
 
